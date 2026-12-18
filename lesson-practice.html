@@ -112,7 +112,7 @@ table.t{border-collapse:collapse;margin:8px 0}table.t td,table.t th{border:1px s
 @media(max-width:560px){table.t{display:block;max-width:100%;overflow-x:auto}canvas{max-width:100%;height:auto}.kbd{flex-wrap:wrap}}
 
 @media (max-width: 520px){#nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible;padding-bottom:6px}#nav a{padding:8px 3px;min-width:0;white-space:normal;text-align:center;font-size:.78rem;line-height:1.15;display:flex;align-items:center;justify-content:center;min-height:34px}#nav a.on{border-radius:7px}}
-.qr-video-list{margin:0;padding-left:20px}.qr-video-list li{margin:4px 0}@media (min-width:360px) and (max-width:520px){#nav{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
+.qr-video-list{margin:0;padding-left:20px}.qr-video-list li{margin:4px 0}@media (min-width:360px) and (max-width:520px){#nav{grid-template-columns:repeat(4,minmax(0,1fr))}}.lesson-checks{display:grid;gap:7px;margin-top:12px}.lesson-checks label{display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 10px;border:1px solid var(--line);border-radius:7px;cursor:pointer}.lesson-checks label:hover,.lesson-checks label:focus-within{border-color:#28616a}.lesson-checks label:has(input:checked){background:#e2eeee;border-color:#42818a}.lesson-checks input{accent-color:#0d5e65;width:18px;height:18px;flex:none}.lesson-checks span{min-width:0;overflow-wrap:break-word}</style>
 </head>
 <body>
 <header><h1>Edexcel IGCSE Chemistry · Lesson practice</h1><p>Typed past-paper questions and new exam-style questions. Answer on the page, then see the mark scheme and your report.</p>
@@ -130,11 +130,12 @@ const single=/^(?:[1-9]|1[0-8])$/.test(alone('topic'))?+alone('topic'):0;
 const through=/^(3|6|9|12|15|18)$/.test(alone('through'))?+alone('through'):0;
 const mode=single?'t'+single:through?'c'+through:'';
 const isC=!!through;
-const videoMap=[{"n":1,"label":"States of Matter","ids":["L01"],"l06":[]},{"n":2,"label":"Separating Mixtures and Solubility","ids":["L02","L03"],"l06":[]},{"n":3,"label":"Atomic Structure","ids":["L04"],"l06":[]},{"n":4,"label":"Bonding and Structure","ids":["L05"],"l06":[]},{"n":5,"label":"Formulae and Equations","ids":["L16"],"l06":["P06-001","P06-002","P06-003","P06-004","P06-005","P06-006","P06-011","P06-012","P06-014","P06-019","P06-033","P06-034","P06-040","P06-068","P06-070","P06-073","P06-074","P06-075","P06-076","P06-077","P06-078","P06-080","N06-3"]},{"n":6,"label":"Groups 1, 7 and 0","ids":["L06"],"l06":["P06-007","P06-008","P06-009","P06-010","P06-013","P06-015","P06-016","P06-017","P06-018","P06-020","P06-021","P06-022","P06-023","P06-024","P06-025","P06-026","P06-027","P06-028","P06-031","P06-032","P06-035","P06-036","P06-037","P06-038","P06-039","P06-041","P06-043","P06-044","P06-045","P06-046","P06-047","P06-049","P06-050","P06-051","P06-052","P06-053","P06-054","P06-056","P06-057","P06-058","P06-059","P06-060","P06-066","P06-067","P06-079","P06-081","N06-1","N06-2","N06-B2","S06-q1","S06-q2","S06-q3","S06-q4","S06-q5","S06-b1","S06-b2"]},{"n":7,"label":"Redox","ids":["L07"],"l06":[]},{"n":8,"label":"Acids and Alkalis","ids":["L08"],"l06":[]},{"n":9,"label":"Preparing Salts","ids":["L09"],"l06":[]},{"n":10,"label":"Chemical Tests","ids":["L10"],"l06":[]},{"n":11,"label":"Electrolysis","ids":["L11"],"l06":[]},{"n":12,"label":"Reactivity and Metals","ids":["L12","L13","L14"],"l06":[]},{"n":13,"label":"Air and Pollution","ids":["L15"],"l06":[]},{"n":14,"label":"Energetics","ids":["L17"],"l06":[]},{"n":15,"label":"Rates of Reaction","ids":["L18"],"l06":[]},{"n":16,"label":"Reversible Reactions and Equilibrium","ids":["L19"],"l06":[]},{"n":17,"label":"Chemical Calculations","ids":["L20"],"l06":[]},{"n":18,"label":"Organic Chemistry","ids":["L21"],"l06":[]}];
+const videoMap=[{"n":1,"label":"States of Matter","ids":["L01"],"l06":[]},{"n":2,"label":"Separating Mixtures and Solubility","ids":["L02","L03"],"l06":[]},{"n":3,"label":"Atomic Structure","ids":["L04"],"l06":[]},{"n":4,"label":"Bonding and Structure","ids":["L05"],"l06":[]},{"n":5,"label":"Formulae and Equations","ids":["L16"],"l06":["P06-001","P06-002","P06-003","P06-004","P06-005","P06-006","P06-011","P06-012","P06-014","P06-019","P06-033","P06-034","P06-040","P06-068","P06-070","P06-073","P06-074","P06-075","P06-076","P06-077","P06-078","P06-080","N06-3"]},{"n":6,"label":"Groups 1, 7 and 0","ids":["L06"],"l06":["P06-007","P06-008","P06-009","P06-010","P06-013","P06-015","P06-016","P06-017","P06-018","P06-020","P06-021","P06-022","P06-023","P06-024","P06-025","P06-026","P06-027","P06-028","P06-031","P06-032","P06-035","P06-036","P06-037","P06-038","P06-039","P06-041","P06-043","P06-044","P06-045","P06-046","P06-047","P06-049","P06-050","P06-051","P06-052","P06-053","P06-054","P06-056","P06-057","P06-058","P06-059","P06-060","P06-066","P06-067","P06-079","P06-081","N06-1","N06-2","N06-B2","S06-q1","S06-q2","S06-q3","S06-q4","S06-q5","S06-b1","S06-b2"]},{"n":7,"label":"Redox","ids":["L07"],"l06":[]},{"n":8,"label":"Acids and Alkalis","ids":["L08"],"l06":[]},{"n":9,"label":"Preparing Salts","ids":["L09"],"l06":[]},{"n":10,"label":"Chemical Tests","ids":["L10"],"l06":[]},{"n":11,"label":"Electrolysis","ids":["L11"],"l06":[]},{"n":12,"label":"Reactivity Series","ids":["L12","L13","L14"],"l06":[]},{"n":13,"label":"Gases in the Atmosphere","ids":["L15"],"l06":[]},{"n":14,"label":"Energetics","ids":["L17"],"l06":[]},{"n":15,"label":"Rates of Reaction","ids":["L18"],"l06":[]},{"n":16,"label":"Reversible Reactions and Equilibrium","ids":["L19"],"l06":[]},{"n":17,"label":"Chemical Calculations","ids":["L20"],"l06":[]},{"n":18,"label":"Organic Chemistry","ids":["L21"],"l06":[]}];
 const videos=videoMap.filter(v=>isC?v.n<=through:v.n===single);
 const allowedL06=new Set(videos.flatMap(v=>v.l06));
 const allow=[...new Set(videos.flatMap(v=>v.ids).concat(allowedL06.size?['L06']:[]))];
-const scopeTitle=isC?'Videos 1–'+through+' · Cumulative revision':single?'Video '+single+' · '+videos[0].label:'';
+const scopeTitle=isC?'Lessons 1–'+through+' · Cumulative revision':single?esc(videos[0].label):'';
+const displayTitle=t=>String(t??'').replace(/^Videos 1–(3|6|9|12|15|18)(?= · )/,'Lessons 1–$1').replace(/^Video ([1-9]|1[0-8]) · (.*)$/,(_,n)=>videoMap[+n-1].label);
 const QR_STORAGE='igqr_'+mode+'_';
 const store={get(k,d){try{const v=localStorage.getItem(QR_STORAGE+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(QR_STORAGE+k,JSON.stringify(v))}catch(e){toast('Could not save (storage full)')}}};
 const KW={L01:['diffusion','random motion','kinetic energy','forces of attraction','sublimation','evaporation vs boiling','state symbols','dilution'],L02:['pure substance','sharp melting point','filtrate / residue','simple distillation','fractional distillation','crystallisation','chromatography','Rf = spot ÷ solvent front'],L03:['solubility (g per 100 g water)','saturated solution','solubility curve','mass of crystals formed'],L04:['proton / neutron / electron','atomic number','mass number','isotopes','relative atomic mass','electronic configuration'],L05:['ionic bond: electrostatic attraction','covalent bond: shared pair','dot-and-cross','giant ionic lattice','weak intermolecular forces','giant covalent','delocalised electrons'],L06:['reactivity increases down Group 1','outer electron further from nucleus','halogen displacement','halogen colours','formula from ion charges'],L07:['oxidation is loss of electrons','reduction is gain','OIL RIG','oxidising / reducing agent','half-equation'],L08:['acid: H⁺ donor','alkali: OH⁻ in solution','H⁺ + OH⁻ → H₂O','indicator colours','pH scale'],L09:['soluble vs insoluble salts','excess base / filter','titration','precipitation','crystallise','solubility rules'],L10:['flame tests','NaOH precipitate colours','acidified BaCl₂ → white ppt','acidified AgNO₃','gas tests'],L11:['electrolyte','cathode reduction','anode oxidation','half-equations','aqueous electrolysis products'],L12:['reactivity series','displacement','reaction with water / acid','ionic equation'],L13:['reduction with carbon','electrolysis for reactive metals','blast furnace','aluminium extraction','alloys'],L14:['rusting needs water + oxygen','hydrated iron(III) oxide','barrier methods','sacrificial protection','galvanising'],L15:['composition of air','% oxygen experiment','greenhouse gases','acid rain','carbon monoxide','catalytic converters'],L16:['balanced equation','state symbols','ionic equation','spectator ions'],L17:['exothermic / endothermic','ΔH sign','Q = mcΔT','bond energies','energy level diagram','activation energy'],L18:['collision theory','frequency of collisions','activation energy','surface area','catalyst'],L19:['reversible reaction ⇌','dynamic equilibrium','position of equilibrium','pressure and temperature effects','Haber process'],L20:['mole = mass ÷ Mr','molar volume 24 dm³','empirical formula','percentage yield','concentration mol/dm³','titration calculation'],L21:['homologous series','general formula','fractional distillation','cracking','addition / substitution','bromine water test','isomers','polymers','esters']};
@@ -229,9 +230,17 @@ function qHTML(q,n,mode){
 }
 
 /* ---------- build ---------- */
+function choiceFilter(selected){
+  if(!isC||!Array.isArray(selected))return ()=>true;
+  const chosen=videos.filter(v=>selected.includes(v.n));
+  const buckets=new Set(chosen.flatMap(v=>v.ids));
+  const special=new Set(chosen.flatMap(v=>v.l06));
+  return q=>q.lesson==='L06'?special.has(q.id):buckets.has(q.lesson);
+}
 function makeExam(o){
   const r=rng(o.seed);
-  const pool=D.q.filter(q=>o.lessons.includes(q.lesson)&&q.marks>0&&o.src.includes(q.t)&&(o.bonus||!q.bonus));
+  const eligible=choiceFilter(o.selected);
+  const pool=D.q.filter(q=>eligible(q)&&o.lessons.includes(q.lesson)&&q.marks>0&&o.src.includes(q.t)&&(o.bonus||!q.bonus));
   const by={};for(const q of shuffle(pool,r))(by[q.lesson]=by[q.lesson]||[]).push(q);
   let ls=shuffle(Object.keys(by),r),pick=[],tot=0,guard=0;
   while(tot<o.target-1&&ls.length&&guard++<5000){
@@ -245,8 +254,9 @@ function makeExam(o){
 const newExam=(title,ids,x={})=>({title,ids,total:ids.reduce((t,i)=>t+Q[i].marks,0),ans:{},ticks:{},sugg:{},submitted:false,started:Date.now(),...x});
 function vBuild(){
   const o=store.get('opts',{lessons:allow,target:30,src:['pp','new','les'],bonus:false,title:scopeTitle});
-  $('#app').innerHTML=`<div class="grid"><div class="card"><h2>1 · Covered ${isC?'videos':'video'}</h2>
-  <p class="info">Only questions from ${isC?'these videos':'this video'} are eligible. The settings change the exam size or question types, not the syllabus scope.</p>${videoList()}</div>
+  const selected=Array.isArray(o.selected)?o.selected:videos.map(v=>v.n);
+  const lessonChoices=isC?`<p class="info">Tick the lessons you want in this practice. Start mock exam on the QR start screen still covers the full checkpoint.</p><div class="row"><button type="button" id="choose-all">Select all</button><button type="button" id="choose-none">Clear</button></div><div class="lesson-checks">${videos.map(v=>`<label><input type="checkbox" value="${v.n}" ${selected.includes(v.n)?'checked':''}><span>${esc(v.label)}</span></label>`).join('')}</div>`:`<p class="info">Only questions from this lesson are eligible.</p>${videoList()}`;
+  $('#app').innerHTML=`<div class="grid"><div class="card"><h2>1 · ${isC?'Choose lessons':'Covered lesson'}</h2>${lessonChoices}</div>
   <div class="card set"><h2>2 · Exam settings</h2>
   <div><b>Total marks</b><div class="seg" id="tg">${[20,30,50,70,110].map(v=>`<button data-v="${v}" class="${o.target==v?'on':''}">${v}</button>`).join('')}</div></div>
   <div><b>Question source</b><div class="srcs">${Object.entries(SRC).map(([k,t])=>`<label class="row" style="min-height:36px"><input type="checkbox" class="src" value="${k}" ${o.src.includes(k)?'checked':''}> ${t}</label>`).join('')}</div></div>
@@ -255,12 +265,13 @@ function vBuild(){
   <div id="info" class="small mute"></div>
   <button class="pri" id="go">Make a random exam</button>
   <div><b>Or open an exam by code</b><div class="row"><input type="text" id="code" placeholder="e.g. 1K9Z3A" style="flex:1"><button id="rc">Open</button></div><div class="small mute">Same code + same settings = same exam, so a whole class can sit one paper.</div></div>
-  ${cur&&!cur.done?`<div class="info">You have an exam in progress: <a href="#exam">${esc(cur.title)}</a></div>`:''}</div></div>`;
-  const read=()=>({lessons:allow,target:+$('#tg .on').dataset.v,src:$$('.src:checked').map(i=>i.value),bonus:$('#bon').checked,title:$('#ti').value.trim()});
-  const info=()=>{const x=read();store.set('opts',x);const pool=D.q.filter(q=>x.lessons.includes(q.lesson)&&x.src.includes(q.t)&&(x.bonus||!q.bonus));$('#info').textContent=`${videos.length} video${videos.length==1?'':'s'} · ${pool.length} questions · ${pool.reduce((s,q)=>s+q.marks,0)} marks available`};info();
+  ${cur&&!cur.done?`<div class="info">You have an exam in progress: <a href="#exam">${esc(displayTitle(cur.title))}</a></div>`:''}</div></div>`;
+  const read=()=>({lessons:allow,...(isC?{selected:$$('.lesson-checks input:checked').map(i=>+i.value)}:{}),target:+$('#tg .on').dataset.v,src:$$('.src:checked').map(i=>i.value),bonus:$('#bon').checked,title:$('#ti').value.trim()});
+  const info=()=>{const x=read();store.set('opts',x);const eligible=choiceFilter(x.selected);const pool=D.q.filter(q=>eligible(q)&&x.lessons.includes(q.lesson)&&x.src.includes(q.t)&&(x.bonus||!q.bonus));const selectedCount=x.selected?.length??videos.length;$('#go').disabled=!selectedCount||!pool.length;$('#info').textContent=`${selectedCount} lesson${selectedCount==1?'':'s'} · ${pool.length} questions · ${pool.reduce((s,q)=>s+q.marks,0)} marks available`};info();
   $('#tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tg button').forEach(x=>x.classList.toggle('on',x===b));info()};
+  if(isC){$('#choose-all').onclick=()=>{$$('.lesson-checks input').forEach(i=>i.checked=true);info()};$('#choose-none').onclick=()=>{$$('.lesson-checks input').forEach(i=>i.checked=false);info()}}
   $('#app').onchange=info;$('#ti').oninput=info;
-  const go=seed=>{const x=read();if(!x.lessons.length||!x.src.length){toast('Choose at least one lesson and one source');return}x.seed=seed;const e=makeExam(x);if(!e.ids.length){toast('No questions match these settings');return}startScoped(e)};
+  const go=seed=>{const x=read();if(!x.lessons.length||x.selected?.length===0||!x.src.length){toast('Choose at least one lesson and one source');return}if(x.selected?.length<videos.length&&(!x.title||displayTitle(x.title)===scopeTitle))x.title='Selected lessons · Practice';x.seed=seed;const e=makeExam(x);if(!e.ids.length){toast('No questions match these settings');return}startScoped(e)};
   $('#go').onclick=()=>go(Math.floor(Math.random()*2**31));
   $('#rc').onclick=()=>{const c=$('#code').value.trim();const s=parseInt(c,36);if(!c||isNaN(s)){toast('Enter a valid exam code');return}go(s)};
 }
@@ -274,7 +285,7 @@ function vExam(){
   const allP=qs.flatMap(q=>q.P);
   const answered=()=>allP.filter(p=>{const v=cur.ans[p.id];return v&&(typeof v==='string'?v.trim():Array.isArray(v)?v.length:Object.values(v).some(Boolean))}).length;
   const got=()=>qs.reduce((s,q)=>s+qScore(q),0);
-  $('#app').innerHTML=`<div class="paper"><div class="ph"><div><h2>${esc(cur.title)}</h2><div class="mute small">${isC?`Scope: Videos 1–${through}`:`Scope: Video ${single}`}</div></div><div style="text-align:right"><div><b>${cur.total} marks</b> · ${qs.length} questions</div><div class="small mute">${cur.mode==='mistakes'?'Mistakes practice':cur.code?'Exam code '+esc(cur.code):''}</div></div></div>
+  $('#app').innerHTML=`<div class="paper"><div class="ph"><div><h2>${esc(displayTitle(cur.title))}</h2><div class="mute small">${isC?(cur.opts?.selected?.length<videos.length?`Selected lessons: ${esc(videos.filter(v=>cur.opts.selected.includes(v.n)).map(v=>v.label).join(', '))}`:`Scope: Lessons 1–${through}`):`Lesson: ${esc(videos[0].label)}`}</div></div><div style="text-align:right"><div><b>${cur.total} marks</b> · ${qs.length} questions</div><div class="small mute">${cur.mode==='mistakes'?'Mistakes practice':cur.code?'Exam code '+esc(cur.code):''}</div></div></div>
   ${mode==='marked'?`<div class="ph" style="border-bottom:1px solid var(--line)"><div><span class="big" id="pc"></span> <span id="sc"></span></div><div class="small mute" style="max-width:420px">Multiple choice, tables and one-word answers are marked automatically. For written answers, compare with the mark scheme and tick the points you made.</div></div>`:`<div class="ph noprint" style="border-bottom:1px solid var(--line)"><div class="small mute">Type your answers in the boxes. Your work is saved on this device as you go. When you finish, press <b>Submit and mark</b>.</div></div>`}
   ${qs.map((q,i)=>qHTML(q,i+1,mode)).join('')}
   <div class="tot noprint">${mode==='exam'?`<div class="sym" id="sym" title="Insert symbol">${[['→','→'],['⇌','⇌'],['₂','x₂'],['₃','x₃'],['₄','x₄'],['⁺','x⁺'],['⁻','x⁻'],['²⁺','x²⁺'],['³⁺','x³⁺'],['°C','°C'],['Δ','Δ'],['×','×']].map(([s,t])=>`<button type="button" data-s="${s}" aria-label="Insert ${s}">${t}</button>`).join('')}</div><span id="run" class="small"></span><button class="pri" id="sub">Submit and mark</button>`:`<span id="run"></span><div class="row"><button id="again">Retry this exam</button><button class="pri" id="fin">${cur.done?'See report':'Save result and see report'}</button></div>`}</div></div>`;
@@ -296,7 +307,7 @@ function vExam(){
       cur.submitted=true;cur.time=Date.now()-cur.started;for(const p of allP){const t=initialTicks(p,cur.ans[p.id]);cur.ticks[p.id]=t;cur.sugg[p.id]=p.type==='txt'||p.type==='num'?t.slice():[]}save();vExam();scrollTo(0,0)};
   }else{
     $('#app').onchange=e=>{const t=e.target;if(!t.dataset.tick)return;const pid=t.dataset.tick;cur.ticks[pid][+t.dataset.i]=t.checked;save();const box=t.closest('.pt');box.querySelector('.ms').outerHTML=msBlock(PART[pid],'marked');const q=Q[PART[pid].qid],g=qScore(q),sp=$(`#q-${CSS.escape(q.id)} .qh .got`);sp.textContent=`${g} / ${q.marks}`;sp.className='got '+(g===q.marks?'full':g===0?'zero':'part');upd()};
-    $('#again').onclick=()=>{cur=newExam(cur.title,cur.ids,{code:cur.code,mode:cur.mode,prev:cur.prev});save();vExam();scrollTo(0,0)};
+    $('#again').onclick=()=>{cur=newExam(cur.title,cur.ids,{code:cur.code,mode:cur.mode,prev:cur.prev,opts:cur.opts});save();vExam();scrollTo(0,0)};
     $('#fin').onclick=()=>{if(!cur.done)finish(qs);location.hash='report'};
   }
 }
@@ -358,7 +369,7 @@ function vReport(){
   const hist=store.get('hist',[]).filter(h=>h.date<a.date).slice(0,5).reverse();
   const li=x=>`<li>${esc(lessonName(x[0]))} · <b>${x[1]}%</b></li>`;
   const qn=id=>{const i=a.qs.findIndex(x=>x[0]===id);return i+1};
-  $('#app').innerHTML=`<div class="grid"><div class="card"><div class="mute small">${esc(a.title)} · ${new Date(a.date).toLocaleDateString()}${a.time?` · ${Math.round(a.time/60000)} min`:''}</div><div class="row" style="gap:20px;margin:6px 0 10px"><span class="big">${p}%</span><span>${a.got} out of ${a.max} marks</span></div>
+  $('#app').innerHTML=`<div class="grid"><div class="card"><div class="mute small">${esc(displayTitle(a.title))} · ${new Date(a.date).toLocaleDateString()}${a.time?` · ${Math.round(a.time/60000)} min`:''}</div><div class="row" style="gap:20px;margin:6px 0 10px"><span class="big">${p}%</span><span>${a.got} out of ${a.max} marks</span></div>
   ${hist.length?`<div class="small mute">Earlier results: ${hist.map(h=>Math.round(100*h.got/h.max)+'%').join(' → ')} → <b>${p}%</b></div>`:''}
   ${a.mode==='mistakes'&&a.tried?`<div class="tip">You fixed <b>${a.fixed} of ${a.tried}</b> earlier mistakes.</div>`:''}
   <h3 style="margin-top:14px">Strengths and weaknesses</h3>
@@ -401,7 +412,7 @@ function vHistory(){
   const h=store.get('hist',[]);
   if(!h.length){$('#app').innerHTML='<div class="card empty">No saved exams yet.</div>';return}
   const tot={};for(const a of h)for(const[l,v]of Object.entries(a.per)){const t=tot[l]=tot[l]||{got:0,max:0};t.got+=v.got;t.max+=v.max}
-  $('#app').innerHTML=`<div class="grid"><div class="card list"><h2>Attempts</h2>${h.map((a,i)=>`<div class="it"><span>${esc(a.title)}<br><span class="small mute">${new Date(a.date).toLocaleString()}</span></span><span><b>${Math.round(100*a.got/a.max)}%</b> <span class="small mute">${a.got}/${a.max}</span> <button class="sm" data-i="${i}">Report</button></span></div>`).join('')}<button id="clr" style="margin-top:12px">Clear history</button></div>
+  $('#app').innerHTML=`<div class="grid"><div class="card list"><h2>Attempts</h2>${h.map((a,i)=>`<div class="it"><span>${esc(displayTitle(a.title))}<br><span class="small mute">${new Date(a.date).toLocaleString()}</span></span><span><b>${Math.round(100*a.got/a.max)}%</b> <span class="small mute">${a.got}/${a.max}</span> <button class="sm" data-i="${i}">Report</button></span></div>`).join('')}<button id="clr" style="margin-top:12px">Clear history</button></div>
   <div class="card"><h2>All attempts by lesson</h2><div class="bars">${bars(tot,lessonName)}</div></div></div>`;
   $('#app').onclick=e=>{const b=e.target.closest('[data-i]');if(b){store.set('last',h[+b.dataset.i]);location.hash='report'}};
   $('#clr').onclick=e=>{if(!e.target.dataset.c){e.target.dataset.c=1;e.target.textContent='Tap again to clear';return}store.set('hist',[]);store.set('last',null);vHistory()};
@@ -414,18 +425,18 @@ function vBank(){
   draw();$('#bl').onchange=$('#bf').onchange=draw;
   $('#bt').onclick=()=>{const qs=draw();if(!qs.length)return;startScoped(newExam(`${lessonName($('#bl').value)} · ${SRC[$('#bf').value]}`,qs.map(q=>q.id)))};
 }
-function videoList(){return `<ul class="qr-video-list">${videos.map(v=>`<li><b>Video ${v.n}</b> · ${esc(v.label)}</li>`).join('')}</ul>`}
+function videoList(){return `<ul class="qr-video-list">${videos.map(v=>`<li>${esc(v.label)}</li>`).join('')}</ul>`}
 function startScoped(e){
   if(!e.ids.length)return;
   if(cur&&!cur.done&&!confirm('Replace your unfinished practice or mock in this scope?'))return;
   cur=e;save();location.hash='exam';
 }
 function scopedLanding(){
-  const label=isC?'Practise what you learned in Videos 1 through '+through+', or sit a mock on the same material.':'Open the questions for this video.';
+  const label=isC?'Practise the lessons in this checkpoint, or sit a mock on the full set.':'Open the questions for this lesson.';
   const choices=isC?'<button class="pri" id="qr-practice">Cumulative practice</button><label>Mock size <select id="qr-size"><option value="20">About 20 marks</option><option value="30" selected>About 30 marks</option><option value="50">About 50 marks</option></select></label><button id="qr-mock">Start mock exam</button>':'<button class="pri" id="qr-practice">Open lesson questions</button>';
   $('#app').innerHTML=`<div class="card set"><p class="small mute">IG CHEMISTRY • LESSON PRACTICE</p><h2>${scopeTitle}</h2><p>${label}</p>${isC?videoList():''}<div class="row">${choices}</div>${cur&&!cur.done?'<p><a href="#exam" id="qr-resume">Resume unfinished practice or mock</a></p>':''}<p class="small mute">Practice bank as supplied; mark allocations are not independently verified against Pearson.</p></div>`;
   $('#qr-practice').onclick=()=>{location.hash=isC?'build':'bank'};
-  const m=$('#qr-mock'); if(m)m.onclick=()=>{startScoped(makeExam({lessons:allow,target:+$('#qr-size').value,src:['pp','new','les'],bonus:false,title:'Videos 1–'+through+' · Mock exam',seed:Math.floor(Math.random()*2**31)}))};
+  const m=$('#qr-mock'); if(m)m.onclick=()=>{startScoped(makeExam({lessons:allow,target:+$('#qr-size').value,src:['pp','new','les'],bonus:false,title:'Lessons 1–'+through+' · Mock exam',seed:Math.floor(Math.random()*2**31)}))};
 }
 function route(){
   clearInterval(tmr);
