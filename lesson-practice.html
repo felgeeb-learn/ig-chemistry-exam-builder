@@ -112,7 +112,7 @@ table.t{border-collapse:collapse;margin:8px 0}table.t td,table.t th{border:1px s
 @media(max-width:560px){table.t{display:block;max-width:100%;overflow-x:auto}canvas{max-width:100%;height:auto}.kbd{flex-wrap:wrap}}
 
 @media (max-width: 520px){#nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible;padding-bottom:6px}#nav a{padding:8px 3px;min-width:0;white-space:normal;text-align:center;font-size:.78rem;line-height:1.15;display:flex;align-items:center;justify-content:center;min-height:34px}#nav a.on{border-radius:7px}}
-</style>
+.qr-video-list{margin:0;padding-left:20px}.qr-video-list li{margin:4px 0}@media (min-width:360px) and (max-width:520px){#nav{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
 </head>
 <body>
 <header><h1>Edexcel IGCSE Chemistry · Lesson practice</h1><p>Typed past-paper questions and new exam-style questions. Answer on the page, then see the mark scheme and your report.</p>
@@ -124,15 +124,22 @@ table.t{border-collapse:collapse;margin:8px 0}table.t td,table.t th{border:1px s
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const query = new URLSearchParams(location.search);
-const mode = query.getAll('topic').length === 1 && !query.has('through') && query.get('topic') === '1' ? 't1' : query.getAll('through').length === 1 && !query.has('topic') && query.get('through') === '3' ? 'c3' : '';
-const allow = mode==='t1' ? ['L01'] : mode==='c3' ? ['L01','L02','L03','L04'] : [];
-const scopeTitle=mode==='t1'?'Topic 1 · States of Matter':'Topics 1–3 · Cumulative revision';
+const query=new URLSearchParams(location.search);
+const alone=k=>query.getAll(k).length===1&&!query.has(k==='topic'?'through':'topic')?query.get(k):'';
+const single=/^[1-6]$/.test(alone('topic'))?+alone('topic'):0;
+const through=/^(3|6)$/.test(alone('through'))?+alone('through'):0;
+const mode=single?'t'+single:through?'c'+through:'';
+const isC=!!through;
+const videoMap=[{"n":1,"label":"States of Matter","ids":["L01"],"l06":[]},{"n":2,"label":"Separating Mixtures and Solubility","ids":["L02","L03"],"l06":[]},{"n":3,"label":"Atomic Structure","ids":["L04"],"l06":[]},{"n":4,"label":"Bonding and Structure","ids":["L05"],"l06":[]},{"n":5,"label":"Formulae and Equations","ids":["L16"],"l06":["P06-001","P06-002","P06-003","P06-004","P06-005","P06-006","P06-011","P06-012","P06-014","P06-019","P06-033","P06-034","P06-040","P06-068","P06-070","P06-073","P06-074","P06-075","P06-076","P06-077","P06-078","P06-080","N06-3"]},{"n":6,"label":"Groups 1, 7 and 0","ids":["L06"],"l06":["P06-007","P06-008","P06-009","P06-010","P06-013","P06-015","P06-016","P06-017","P06-018","P06-020","P06-021","P06-022","P06-023","P06-024","P06-025","P06-026","P06-027","P06-028","P06-031","P06-032","P06-035","P06-036","P06-037","P06-038","P06-039","P06-041","P06-043","P06-044","P06-045","P06-046","P06-047","P06-049","P06-050","P06-051","P06-052","P06-053","P06-054","P06-056","P06-057","P06-058","P06-059","P06-060","P06-066","P06-067","P06-079","P06-081","N06-1","N06-2","N06-B2","S06-q1","S06-q2","S06-q3","S06-q4","S06-q5","S06-b1","S06-b2"]}];
+const videos=videoMap.filter(v=>isC?v.n<=through:v.n===single);
+const allowedL06=new Set(videos.flatMap(v=>v.l06));
+const allow=[...new Set(videos.flatMap(v=>v.ids).concat(allowedL06.size?['L06']:[]))];
+const scopeTitle=isC?'Videos 1–'+through+' · Cumulative revision':single?'Video '+single+' · '+videos[0].label:'';
 const QR_STORAGE='igqr_'+mode+'_';
 const store={get(k,d){try{const v=localStorage.getItem(QR_STORAGE+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(QR_STORAGE+k,JSON.stringify(v))}catch(e){toast('Could not save (storage full)')}}};
 const KW={L01:['diffusion','random motion','kinetic energy','forces of attraction','sublimation','evaporation vs boiling','state symbols','dilution'],L02:['pure substance','sharp melting point','filtrate / residue','simple distillation','fractional distillation','crystallisation','chromatography','Rf = spot ÷ solvent front'],L03:['solubility (g per 100 g water)','saturated solution','solubility curve','mass of crystals formed'],L04:['proton / neutron / electron','atomic number','mass number','isotopes','relative atomic mass','electronic configuration'],L05:['ionic bond: electrostatic attraction','covalent bond: shared pair','dot-and-cross','giant ionic lattice','weak intermolecular forces','giant covalent','delocalised electrons'],L06:['reactivity increases down Group 1','outer electron further from nucleus','halogen displacement','halogen colours','formula from ion charges'],L07:['oxidation is loss of electrons','reduction is gain','OIL RIG','oxidising / reducing agent','half-equation'],L08:['acid: H⁺ donor','alkali: OH⁻ in solution','H⁺ + OH⁻ → H₂O','indicator colours','pH scale'],L09:['soluble vs insoluble salts','excess base / filter','titration','precipitation','crystallise','solubility rules'],L10:['flame tests','NaOH precipitate colours','acidified BaCl₂ → white ppt','acidified AgNO₃','gas tests'],L11:['electrolyte','cathode reduction','anode oxidation','half-equations','aqueous electrolysis products'],L12:['reactivity series','displacement','reaction with water / acid','ionic equation'],L13:['reduction with carbon','electrolysis for reactive metals','blast furnace','aluminium extraction','alloys'],L14:['rusting needs water + oxygen','hydrated iron(III) oxide','barrier methods','sacrificial protection','galvanising'],L15:['composition of air','% oxygen experiment','greenhouse gases','acid rain','carbon monoxide','catalytic converters'],L16:['balanced equation','state symbols','ionic equation','spectator ions'],L17:['exothermic / endothermic','ΔH sign','Q = mcΔT','bond energies','energy level diagram','activation energy'],L18:['collision theory','frequency of collisions','activation energy','surface area','catalyst'],L19:['reversible reaction ⇌','dynamic equilibrium','position of equilibrium','pressure and temperature effects','Haber process'],L20:['mole = mass ÷ Mr','molar volume 24 dm³','empirical formula','percentage yield','concentration mol/dm³','titration calculation'],L21:['homologous series','general formula','fractional distillation','cracking','addition / substitution','bromine water test','isomers','polymers','esters']};
 const D=JSON.parse(document.getElementById('data').textContent);
-D.q=D.q.filter(q=>allow.includes(q.lesson)); D.lessons=D.lessons.filter(l=>allow.includes(l.id));
+D.q=D.q.filter(q=>q.lesson==='L06'?allowedL06.has(q.id):allow.includes(q.lesson)); D.lessons=D.lessons.filter(l=>allow.includes(l.id));
 const LES=D.lessons,Q={};for(const q of D.q){Q[q.id]=q;q.P=q.flow.filter(f=>f.k==='P');q.P.forEach((p,i)=>p.id=q.id+'#'+i)}
 const PART={};for(const q of D.q)for(const p of q.P){PART[p.id]=p;p.qid=q.id}
 let cur=store.get('cur',null);
@@ -238,12 +245,8 @@ function makeExam(o){
 const newExam=(title,ids,x={})=>({title,ids,total:ids.reduce((t,i)=>t+Q[i].marks,0),ans:{},ticks:{},sugg:{},submitted:false,started:Date.now(),...x});
 function vBuild(){
   const o=store.get('opts',{lessons:allow,target:30,src:['pp','new','les'],bonus:false,title:scopeTitle});
-  const cnt=(l,t)=>D.q.filter(q=>q.lesson===l&&q.t===t).length;
-  const lesHTML=p=>LES.filter(l=>l.part===p).map(l=>{const pp=cnt(l.id,'pp'),tot=D.ppTotal[l.id]||0;return `<label><input type="checkbox" value="${l.id}" ${o.lessons.includes(l.id)?'checked':''}><span>${esc(l.name)}</span><small>${pp?`${pp} past-paper`:tot?'past papers coming':'no past papers'}<br>${cnt(l.id,'new')+cnt(l.id,'les')} new</small></label>`}).join('');
-  $('#app').innerHTML=`<div class="grid"><div class="card"><h2>1 · Choose lessons</h2>
-  <div class="info">Past-paper questions are being typed lesson by lesson. Lessons that are not ready yet use the new exam-style questions.</div>
-  <h3>Part 1</h3><div class="les">${lesHTML(1)}</div><h3>Part 2</h3><div class="les">${lesHTML(2)}</div>
-  <div class="row"><button id="all">Select all</button><button id="none">Clear</button></div></div>
+  $('#app').innerHTML=`<div class="grid"><div class="card"><h2>1 · Covered ${isC?'videos':'video'}</h2>
+  <p class="info">Only questions from ${isC?'these videos':'this video'} are eligible. The settings change the exam size or question types, not the syllabus scope.</p>${videoList()}</div>
   <div class="card set"><h2>2 · Exam settings</h2>
   <div><b>Total marks</b><div class="seg" id="tg">${[20,30,50,70,110].map(v=>`<button data-v="${v}" class="${o.target==v?'on':''}">${v}</button>`).join('')}</div></div>
   <div><b>Question source</b><div class="srcs">${Object.entries(SRC).map(([k,t])=>`<label class="row" style="min-height:36px"><input type="checkbox" class="src" value="${k}" ${o.src.includes(k)?'checked':''}> ${t}</label>`).join('')}</div></div>
@@ -253,11 +256,10 @@ function vBuild(){
   <button class="pri" id="go">Make a random exam</button>
   <div><b>Or open an exam by code</b><div class="row"><input type="text" id="code" placeholder="e.g. 1K9Z3A" style="flex:1"><button id="rc">Open</button></div><div class="small mute">Same code + same settings = same exam, so a whole class can sit one paper.</div></div>
   ${cur&&!cur.done?`<div class="info">You have an exam in progress: <a href="#exam">${esc(cur.title)}</a></div>`:''}</div></div>`;
-  const read=()=>({lessons:$$('.les input:checked').map(i=>i.value),target:+$('#tg .on').dataset.v,src:$$('.src:checked').map(i=>i.value),bonus:$('#bon').checked,title:$('#ti').value.trim()});
-  const info=()=>{const x=read();store.set('opts',x);const pool=D.q.filter(q=>x.lessons.includes(q.lesson)&&x.src.includes(q.t)&&(x.bonus||!q.bonus));$('#info').textContent=`${x.lessons.length} lesson${x.lessons.length==1?'':'s'} · ${pool.length} questions · ${pool.reduce((s,q)=>s+q.marks,0)} marks available`};info();
+  const read=()=>({lessons:allow,target:+$('#tg .on').dataset.v,src:$$('.src:checked').map(i=>i.value),bonus:$('#bon').checked,title:$('#ti').value.trim()});
+  const info=()=>{const x=read();store.set('opts',x);const pool=D.q.filter(q=>x.lessons.includes(q.lesson)&&x.src.includes(q.t)&&(x.bonus||!q.bonus));$('#info').textContent=`${videos.length} video${videos.length==1?'':'s'} · ${pool.length} questions · ${pool.reduce((s,q)=>s+q.marks,0)} marks available`};info();
   $('#tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tg button').forEach(x=>x.classList.toggle('on',x===b));info()};
   $('#app').onchange=info;$('#ti').oninput=info;
-  $('#all').onclick=()=>{$$('.les input').forEach(i=>i.checked=true);info()};$('#none').onclick=()=>{$$('.les input').forEach(i=>i.checked=false);info()};
   const go=seed=>{const x=read();if(!x.lessons.length||!x.src.length){toast('Choose at least one lesson and one source');return}x.seed=seed;const e=makeExam(x);if(!e.ids.length){toast('No questions match these settings');return}startScoped(e)};
   $('#go').onclick=()=>go(Math.floor(Math.random()*2**31));
   $('#rc').onclick=()=>{const c=$('#code').value.trim();const s=parseInt(c,36);if(!c||isNaN(s)){toast('Enter a valid exam code');return}go(s)};
@@ -272,7 +274,7 @@ function vExam(){
   const allP=qs.flatMap(q=>q.P);
   const answered=()=>allP.filter(p=>{const v=cur.ans[p.id];return v&&(typeof v==='string'?v.trim():Array.isArray(v)?v.length:Object.values(v).some(Boolean))}).length;
   const got=()=>qs.reduce((s,q)=>s+qScore(q),0);
-  $('#app').innerHTML=`<div class="paper"><div class="ph"><div><h2>${esc(cur.title)}</h2><div class="mute small">${[...new Set(qs.map(q=>q.lesson))].map(lessonName).map(esc).join(' · ')}</div></div><div style="text-align:right"><div><b>${cur.total} marks</b> · ${qs.length} questions</div><div class="small mute">${cur.mode==='mistakes'?'Mistakes practice':cur.code?'Exam code '+esc(cur.code):''}</div></div></div>
+  $('#app').innerHTML=`<div class="paper"><div class="ph"><div><h2>${esc(cur.title)}</h2><div class="mute small">${isC?`Scope: Videos 1–${through}`:`Scope: Video ${single}`}</div></div><div style="text-align:right"><div><b>${cur.total} marks</b> · ${qs.length} questions</div><div class="small mute">${cur.mode==='mistakes'?'Mistakes practice':cur.code?'Exam code '+esc(cur.code):''}</div></div></div>
   ${mode==='marked'?`<div class="ph" style="border-bottom:1px solid var(--line)"><div><span class="big" id="pc"></span> <span id="sc"></span></div><div class="small mute" style="max-width:420px">Multiple choice, tables and one-word answers are marked automatically. For written answers, compare with the mark scheme and tick the points you made.</div></div>`:`<div class="ph noprint" style="border-bottom:1px solid var(--line)"><div class="small mute">Type your answers in the boxes. Your work is saved on this device as you go. When you finish, press <b>Submit and mark</b>.</div></div>`}
   ${qs.map((q,i)=>qHTML(q,i+1,mode)).join('')}
   <div class="tot noprint">${mode==='exam'?`<div class="sym" id="sym" title="Insert symbol">${[['→','→'],['⇌','⇌'],['₂','x₂'],['₃','x₃'],['₄','x₄'],['⁺','x⁺'],['⁻','x⁻'],['²⁺','x²⁺'],['³⁺','x³⁺'],['°C','°C'],['Δ','Δ'],['×','×']].map(([s,t])=>`<button type="button" data-s="${s}" aria-label="Insert ${s}">${t}</button>`).join('')}</div><span id="run" class="small"></span><button class="pri" id="sub">Submit and mark</button>`:`<span id="run"></span><div class="row"><button id="again">Retry this exam</button><button class="pri" id="fin">${cur.done?'See report':'Save result and see report'}</button></div>`}</div></div>`;
@@ -405,24 +407,25 @@ function vHistory(){
   $('#clr').onclick=e=>{if(!e.target.dataset.c){e.target.dataset.c=1;e.target.textContent='Tap again to clear';return}store.set('hist',[]);store.set('last',null);vHistory()};
 }
 function vBank(){
-  const s=store.get('bank',{l:'L01',f:'pp'});
-  $('#app').innerHTML=`<div class="row" style="margin-bottom:14px"><select id="bl">${LES.map(l=>`<option value="${l.id}" ${l.id===s.l?'selected':''}>${esc(l.name)}</option>`).join('')}</select><select id="bf">${Object.entries(SRC).map(([k,t])=>`<option value="${k}" ${k===s.f?'selected':''}>${t}</option>`).join('')}</select><button id="bt">Practise these as an exam</button></div><div class="paper" id="bq"></div>`;
+  const s=store.get('bank',{l:LES.find(l=>D.q.some(q=>q.lesson===l.id&&q.t==='pp'))?.id||LES[0]?.id,f:D.q.some(q=>q.t==='pp')?'pp':'new'});
+  $('#app').innerHTML=`<div class="row" style="margin-bottom:14px"><select id="bl">${LES.map(l=>`<option value="${l.id}" ${l.id===s.l?'selected':''}>${esc(l.id==='L06'?(single===5?'Formulae and equations (typed past papers)':single===6?'Groups 1, 7 and 0':'Formulae, equations and periodic groups (matched questions)'):l.name)}</option>`).join('')}</select><select id="bf">${Object.entries(SRC).map(([k,t])=>`<option value="${k}" ${k===s.f?'selected':''}>${t}</option>`).join('')}</select><button id="bt">Practise these as an exam</button></div><div class="paper" id="bq"></div>`;
   const draw=()=>{const l=$('#bl').value,f=$('#bf').value;store.set('bank',{l,f});const qs=D.q.filter(q=>q.lesson===l&&q.t===f);
     $('#bq').innerHTML=qs.length?qs.map((q,i)=>qHTML(q,i+1,'view')).join(''):`<p class="empty">${f==='pp'&&D.ppTotal[l]?'The past-paper questions for this lesson are still being typed.':'No questions here.'}</p>`;return qs};
   draw();$('#bl').onchange=$('#bf').onchange=draw;
   $('#bt').onclick=()=>{const qs=draw();if(!qs.length)return;startScoped(newExam(`${lessonName($('#bl').value)} · ${SRC[$('#bf').value]}`,qs.map(q=>q.id)))};
 }
+function videoList(){return `<ul class="qr-video-list">${videos.map(v=>`<li><b>Video ${v.n}</b> · ${esc(v.label)}</li>`).join('')}</ul>`}
 function startScoped(e){
   if(!e.ids.length)return;
   if(cur&&!cur.done&&!confirm('Replace your unfinished practice or mock in this scope?'))return;
   cur=e;save();location.hash='exam';
 }
 function scopedLanding(){
-  const label=mode==='t1'?'Ask yourself what the particles are doing, then practise this lesson.':'Practise everything in the first three video topics, or start a mock on the same material.';
-  const choices=mode==='t1'?'<button class="pri" id="qr-practice">Open lesson questions</button>':'<button class="pri" id="qr-practice">Cumulative practice</button><label>Mock size <select id="qr-size"><option value="20">About 20 marks</option><option value="30" selected>About 30 marks</option><option value="50">About 50 marks</option></select></label><button id="qr-mock">Start mock exam</button>';
-  $('#app').innerHTML=`<div class="card set"><p class="small mute">IG CHEMISTRY • LESSON PRACTICE</p><h2>${scopeTitle}</h2><p>${label}</p><ul>${allow.map(i=>`<li>${esc(lessonName(i))}</li>`).join('')}</ul><div class="row">${choices}</div>${cur&&!cur.done?'<p><a href="#exam" id="qr-resume">Resume unfinished practice or mock</a></p>':''}<p class="small mute">Practice bank as supplied; mark allocations are not independently verified against Pearson.</p></div>`;
-  $('#qr-practice').onclick=()=>{location.hash=mode==='t1'?'bank':'build'};
-  const m=$('#qr-mock'); if(m)m.onclick=()=>{startScoped(makeExam({lessons:allow,target:+$('#qr-size').value,src:['pp','new','les'],bonus:false,title:'Topics 1–3 · Mock exam',seed:Math.floor(Math.random()*2**31)}))};
+  const label=isC?'Practise what you learned in Videos 1 through '+through+', or sit a mock on the same material.':'Open the questions for this video.';
+  const choices=isC?'<button class="pri" id="qr-practice">Cumulative practice</button><label>Mock size <select id="qr-size"><option value="20">About 20 marks</option><option value="30" selected>About 30 marks</option><option value="50">About 50 marks</option></select></label><button id="qr-mock">Start mock exam</button>':'<button class="pri" id="qr-practice">Open lesson questions</button>';
+  $('#app').innerHTML=`<div class="card set"><p class="small mute">IG CHEMISTRY • LESSON PRACTICE</p><h2>${scopeTitle}</h2><p>${label}</p>${isC?videoList():''}<div class="row">${choices}</div>${cur&&!cur.done?'<p><a href="#exam" id="qr-resume">Resume unfinished practice or mock</a></p>':''}<p class="small mute">Practice bank as supplied; mark allocations are not independently verified against Pearson.</p></div>`;
+  $('#qr-practice').onclick=()=>{location.hash=isC?'build':'bank'};
+  const m=$('#qr-mock'); if(m)m.onclick=()=>{startScoped(makeExam({lessons:allow,target:+$('#qr-size').value,src:['pp','new','les'],bonus:false,title:'Videos 1–'+through+' · Mock exam',seed:Math.floor(Math.random()*2**31)}))};
 }
 function route(){
   clearInterval(tmr);
